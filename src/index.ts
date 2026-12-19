@@ -1,12 +1,14 @@
-import { defineServer, defineRoom } from "colyseus";
+
+import { Server } from "colyseus";
+import { WebSocketTransport } from "@colyseus/ws-transport";
 import { VRRangeRoom } from "./rooms/VRRangeRoom.js";
 
-const server = defineServer({
-  rooms: {
-    vr_range: defineRoom(VRRangeRoom),
-  },
+const gameServer = new Server({
+  transport: new WebSocketTransport({}),
 });
 
+gameServer.define("vr_range", VRRangeRoom);
+
 const port = Number(process.env.PORT ?? 2567);
-server.listen(port);
-console.log(`VR Range Colyseus server listening on ${port}`);
+gameServer.listen(port);
+console.log(`VR Range Colyseus server listening on port ${port}`);
